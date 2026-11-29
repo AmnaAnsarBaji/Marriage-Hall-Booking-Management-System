@@ -69,3 +69,20 @@ The system manages the following information:
 ## Author
 
 Amna Ansar Baji
+
+## 📸 Screenshots
+
+### Home Page
+![Home Page](screenshots/01_Home_Page.png)
+
+### Booking Management
+![Booking Management](screenshots/02_Booking_Management.png)
+
+### Booking Records
+![Booking Records](screenshots/03_Booking_Records.png)
+
+### Booking Reports
+![Booking Reports](screenshots/04_Booking_Reports.png)
+
+### Booking Reports Results
+![Booking Reports Results](screenshots/05_Booking_Reports_Results.png)
