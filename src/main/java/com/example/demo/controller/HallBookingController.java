@@ -7,6 +7,8 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.HttpStatus;
 
+import jakarta.validation.Valid;
+
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
@@ -36,10 +38,16 @@ public class HallBookingController {
 
     // Add new booking
     @PostMapping
-    public ResponseEntity<?> createBooking(@RequestBody HallBooking booking) {
+    public ResponseEntity<?> createBooking(
+            @Valid @RequestBody HallBooking booking) {
+
         try {
             HallBooking savedBooking = service.createBooking(booking);
-            return ResponseEntity.ok(savedBooking);
+
+            // 201 Created for successful booking creation
+            return ResponseEntity
+                    .status(HttpStatus.CREATED)
+                    .body(savedBooking);
 
         } catch (RuntimeException e) {
             return ResponseEntity
@@ -52,7 +60,7 @@ public class HallBookingController {
     @PutMapping("/{id}")
     public ResponseEntity<?> updateBooking(
             @PathVariable Long id,
-            @RequestBody HallBooking booking) {
+            @Valid @RequestBody HallBooking booking) {
 
         try {
             HallBooking updatedBooking = service.updateBooking(id, booking);
