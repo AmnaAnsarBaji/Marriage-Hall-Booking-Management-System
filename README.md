@@ -54,35 +54,55 @@ The system manages the following information:
 
 1. Install MySQL.
 2. Create a database named `marriage_hall_db`.
-3. Configure your MySQL username and password in `application.properties`.
+3. Configure your MySQL username in `application.properties`.
+4. Set your database password using the `DB_PASSWORD` environment variable.
 
 ## How to Run
 
 1. Clone this repository.
 2. Open the project in Eclipse IDE.
-3. Configure MySQL database credentials in `application.properties`.
-4. Run the Spring Boot application.
-5. Open your browser and visit:
+3. Configure the MySQL database.
+4. Set the `DB_PASSWORD` environment variable.
+5. Run the Spring Boot application.
+6. Open your browser and visit:
 
-   http://localhost:8080
+   `http://localhost:8080`
 
-## Author
+## API Endpoints
 
-Amna Ansar Baji
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/v1/hall-bookings` | Get all bookings |
+| GET | `/api/v1/hall-bookings/{id}` | Get booking by ID |
+| POST | `/api/v1/hall-bookings` | Create a new booking |
+| PUT | `/api/v1/hall-bookings/{id}` | Update a booking |
+| DELETE | `/api/v1/hall-bookings/{id}` | Delete a booking |
+| GET | `/api/v1/hall-bookings/reports/dates?start=YYYY-MM-DD&end=YYYY-MM-DD` | Filter bookings by date range |
+| GET | `/api/v1/hall-bookings/reports/capacity?minCapacity=VALUE` | Filter bookings by minimum capacity |
+| GET | `/api/v1/hall-bookings/reports/status?status=STATUS` | Filter bookings by status |
 
-## 📸 Screenshots
+## Screenshots
 
 ### Home Page
+
 ![Home Page](screenshots/01_Home_Page.png)
 
 ### Booking Management
+
 ![Booking Management](screenshots/02_Booking_Management.png)
 
 ### Booking Records
+
 ![Booking Records](screenshots/03_Booking_Records.png)
 
 ### Booking Reports
+
 ![Booking Reports](screenshots/04_Booking_Reports.png)
 
 ### Booking Reports Results
+
 ![Booking Reports Results](screenshots/05_Booking_Reports_Results.png)
+
+## Author
+
+**Amna Ansar Baji**
