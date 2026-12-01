@@ -61,10 +61,8 @@ The system manages the following information:
 
 1. Clone this repository.
 2. Open the project in Eclipse IDE.
-3. Configure the MySQL database.
-4. Set the `DB_PASSWORD` environment variable.
-5. Run the Spring Boot application.
-6. Open your browser and visit:
+3. Run the Spring Boot application.
+4. Open your browser and visit:
 
    `http://localhost:8080`
 
