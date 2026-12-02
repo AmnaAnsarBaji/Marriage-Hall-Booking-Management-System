@@ -84,7 +84,7 @@ The system manages the following information:
 
 ## Live Demo
 
-Live Website:
+Deployed Website:
 https://marriage-hall-booking-management-system-production.up.railway.app
 
 
