@@ -1,3 +1,4 @@
+
 package com.example.demo.entity;
 
 import jakarta.persistence.*;
@@ -12,10 +13,18 @@ public class HallBooking {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long bookingID;
 
+    // Customer Name Validation
     @NotBlank(message = "Customer name is required")
+    @Size(min = 3, max = 50, message = "Customer name must contain 3 to 50 characters")
+    @Pattern(regexp = "^[A-Za-z]+( [A-Za-z]+)*$",
+             message = "Customer name must contain only letters")
     private String customerName;
 
+    // Hall Name Validation
     @NotBlank(message = "Hall name is required")
+    @Size(min = 3, max = 50, message = "Hall name must contain 3 to 50 characters")
+    @Pattern(regexp = "^[A-Za-z]+( [A-Za-z]+)*$",
+             message = "Hall name must contain only letters")
     private String hallName;
 
     @Future(message = "Event date must be in the future")
