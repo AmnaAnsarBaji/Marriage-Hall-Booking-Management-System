@@ -81,6 +81,13 @@ The system manages the following information:
 | GET | `/api/v1/hall-bookings/reports/capacity?minCapacity=VALUE` | Filter bookings by minimum capacity |
 | GET | `/api/v1/hall-bookings/reports/status?status=STATUS` | Filter bookings by status |
 
+
+## Live Demo
+
+Live Website:
+https://marriage-hall-booking-management-system-production.up.railway.app
+
+
 ## Screenshots
 
 ### Home Page
@@ -103,9 +110,6 @@ The system manages the following information:
 
 ![Booking Reports Results](screenshots/05_Booking_Reports_Results.png)
 
-## Live Demo
-
-[Marriage Hall Booking Management System](https://marriage-hall-booking-management-system-production.up.railway.app)
 
 ## Author
 
