@@ -1,4 +1,5 @@
-const API_URL = "http://localhost:8080/api/v1/hall-bookings";
+
+const API_URL = "/api/v1/hall-bookings";
 
 const reportTableBody = document.getElementById("reportTableBody");
 
@@ -9,11 +10,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
 // Fetch and display reports
 async function fetchReports(url) {
+
+    if (!reportTableBody) return;
+
     try {
         const response = await fetch(url);
 
         if (!response.ok) {
-            throw new Error("Failed to fetch reports");
+            throw new Error("Failed to fetch reports. Status: " + response.status);
         }
 
         const bookings = await response.json();
@@ -36,12 +40,13 @@ async function fetchReports(url) {
         });
 
     } catch (error) {
-        console.error("Error:", error);
+
+        console.error("Error loading reports:", error);
 
         reportTableBody.innerHTML = `
             <tr>
                 <td colspan="7" class="text-center text-danger">
-                    Unable to load report data.
+                    Unable to load report data. Please check the server.
                 </td>
             </tr>
         `;
@@ -101,7 +106,7 @@ function filterByDate() {
         return;
     }
 
-    const url = `${API_URL}/reports/dates?start=${start}&end=${end}`;
+    const url = `${API_URL}/reports/dates?start=${encodeURIComponent(start)}&end=${encodeURIComponent(end)}`;
 
     fetchReports(url);
 }
@@ -121,7 +126,7 @@ function filterByCapacity() {
         return;
     }
 
-    const url = `${API_URL}/reports/capacity?minCapacity=${minCapacity}`;
+    const url = `${API_URL}/reports/capacity?minCapacity=${encodeURIComponent(minCapacity)}`;
 
     fetchReports(url);
 }
@@ -136,7 +141,7 @@ function filterByStatus() {
         return;
     }
 
-    const url = `${API_URL}/reports/status?status=${status}`;
+    const url = `${API_URL}/reports/status?status=${encodeURIComponent(status)}`;
 
     fetchReports(url);
 }
