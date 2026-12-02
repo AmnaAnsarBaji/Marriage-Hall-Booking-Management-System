@@ -105,3 +105,4 @@ public class HallBookingController {
         return service.getBookingsByStatus(status);
     }
 }
+

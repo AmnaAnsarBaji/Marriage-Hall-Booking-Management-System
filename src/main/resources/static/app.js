@@ -1,5 +1,5 @@
-const API_URL = "http://localhost:8080/api/v1/hall-bookings";
 
+const API_URL = "/api/v1/hall-bookings";
 const bookingForm = document.getElementById("bookingForm");
 const bookingTableBody = document.getElementById("bookingTableBody");
 
