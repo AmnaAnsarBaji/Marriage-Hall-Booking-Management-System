@@ -101,22 +101,24 @@
 
                     </div>
 
-                    <!-- Hall Name -->
+                    <!-- Hall Name Dropdown -->
                     <div class="col-md-6">
 
                         <label class="form-label">Hall Name</label>
 
-                        <input
-                            type="text"
+                        <select
                             id="hallName"
                             name="hallName"
-                            class="form-control"
-                            placeholder="Enter hall name"
-                            required
-                            minlength="3"
-                            maxlength="50"
-                            pattern="[A-Za-z]+( [A-Za-z]+)*"
-                            title="Enter 3 to 50 characters using letters and single spaces only.">
+                            class="form-select"
+                            required>
+
+                            <option value="">Select Hall Name</option>
+                            <option value="Royal Palace">Royal Palace</option>
+                            <option value="Grand Convention Hall">Grand Convention Hall</option>
+                            <option value="Green Garden Hall">Green Garden Hall</option>
+                            <option value="Royal Banquet Hall">Royal Banquet Hall</option>
+
+                        </select>
 
                     </div>
 
@@ -167,7 +169,10 @@
 
                         <label class="form-label">Booking Status</label>
 
-                        <select id="bookingStatus" class="form-select" required>
+                        <select
+                            id="bookingStatus"
+                            class="form-select"
+                            required>
 
                             <option value="">Select Status</option>
                             <option value="PENDING">PENDING</option>
@@ -182,16 +187,22 @@
 
                 <div class="mt-4">
 
-                    <button type="submit"
-                            class="btn btn-purple"
-                            id="submitButton">
+                    <button
+                        type="submit"
+                        class="btn btn-purple"
+                        id="submitButton">
+
                         Add Booking
+
                     </button>
 
-                    <button type="reset"
-                            class="btn btn-secondary"
-                            id="clearButton">
+                    <button
+                        type="reset"
+                        class="btn btn-secondary"
+                        id="clearButton">
+
                         Clear Form
+
                     </button>
 
                 </div>
@@ -233,6 +244,7 @@
                 </table>
 
             </div>
+
         </div>
     </div>
 
