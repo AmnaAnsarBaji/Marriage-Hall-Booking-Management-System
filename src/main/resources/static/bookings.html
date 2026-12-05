@@ -97,7 +97,8 @@
                             minlength="3"
                             maxlength="50"
                             pattern="[A-Za-z]+( [A-Za-z]+)*"
-                            title="Enter 3 to 50 characters using letters and single spaces only.">
+                            title="Enter 3 to 50 characters using letters and single spaces only."
+                            oninput="this.value = this.value.replace(/[^A-Za-z ]/g, '').replace(/ {2,}/g, ' ').replace(/^ /, '')">
 
                     </div>
 
@@ -191,18 +192,14 @@
                         type="submit"
                         class="btn btn-purple"
                         id="submitButton">
-
                         Add Booking
-
                     </button>
 
                     <button
                         type="reset"
                         class="btn btn-secondary"
                         id="clearButton">
-
                         Clear Form
-
                     </button>
 
                 </div>
@@ -249,6 +246,12 @@
     </div>
 
 </div>
+
+<script>
+    // Prevent past event dates
+    document.getElementById("eventDate").min =
+        new Date().toLocaleDateString("en-CA");
+</script>
 
 <script src="/app.js"></script>
 
