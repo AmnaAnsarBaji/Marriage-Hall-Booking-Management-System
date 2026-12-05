@@ -67,6 +67,7 @@
         <a href="/" class="btn btn-light mt-3">← Back to Home</a>
     </div>
 
+
     <!-- Booking Form -->
     <div class="card mb-4">
 
@@ -97,10 +98,10 @@
                             minlength="3"
                             maxlength="50"
                             pattern="[A-Za-z]+( [A-Za-z]+)*"
-                            title="Enter 3 to 50 characters using letters and single spaces only."
-                            oninput="this.value = this.value.replace(/[^A-Za-z ]/g, '').replace(/ {2,}/g, ' ').replace(/^ /, '')">
+                            title="Enter 3 to 50 characters using letters and single spaces only.">
 
                     </div>
+
 
                     <!-- Hall Name Dropdown -->
                     <div class="col-md-6">
@@ -123,6 +124,7 @@
 
                     </div>
 
+
                     <!-- Event Date -->
                     <div class="col-md-6">
 
@@ -135,6 +137,7 @@
                             required>
 
                     </div>
+
 
                     <!-- Hall Capacity -->
                     <div class="col-md-6">
@@ -150,6 +153,7 @@
 
                     </div>
 
+
                     <!-- Rent Amount -->
                     <div class="col-md-6">
 
@@ -164,6 +168,7 @@
                             required>
 
                     </div>
+
 
                     <!-- Booking Status -->
                     <div class="col-md-6">
@@ -186,20 +191,26 @@
 
                 </div>
 
+
+                <!-- Buttons -->
                 <div class="mt-4">
 
                     <button
                         type="submit"
                         class="btn btn-purple"
                         id="submitButton">
+
                         Add Booking
+
                     </button>
 
                     <button
                         type="reset"
                         class="btn btn-secondary"
                         id="clearButton">
+
                         Clear Form
+
                     </button>
 
                 </div>
@@ -208,6 +219,7 @@
 
         </div>
     </div>
+
 
     <!-- All Bookings Table -->
     <div class="card">
@@ -247,12 +259,51 @@
 
 </div>
 
+
+<!-- JavaScript -->
 <script>
+
+    // Customer Name Validation using addEventListener()
+
+    const customerName = document.getElementById("customerName");
+
+    customerName.addEventListener("input", function () {
+
+        // Allow only uppercase letters, lowercase letters and spaces
+        this.value = this.value.replace(/[^A-Za-z ]/g, "");
+
+        // Prevent spaces at the beginning
+        this.value = this.value.replace(/^ +/, "");
+
+        // Prevent multiple consecutive spaces
+        this.value = this.value.replace(/ {2,}/g, " ");
+
+    });
+
+
+    // Remove trailing spaces when leaving the input field
+    customerName.addEventListener("blur", function () {
+
+        this.value = this.value.trim();
+
+    });
+
+
     // Prevent past event dates
-    document.getElementById("eventDate").min =
-        new Date().toLocaleDateString("en-CA");
+    const eventDate = document.getElementById("eventDate");
+
+    const today = new Date();
+
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+    const day = String(today.getDate()).padStart(2, "0");
+
+    eventDate.min = `${year}-${month}-${day}`;
+
 </script>
 
+
+<!-- Existing application JavaScript -->
 <script src="/app.js"></script>
 
 </body>
